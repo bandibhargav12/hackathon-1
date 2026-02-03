@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Job Seeker Dashboard - Explore government jobs, private sector opportunities, and entrepreneurship programs">
+    <title>Job Seeker Dashboard - JansAarthi</title>
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="dashboard-body jobseeker-dashboard">
+    <!-- Navigation Bar -->
+    <nav class="navbar dashboard-nav">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <img src="logo.jpg" alt="JansAarthi Logo" class="logo-img">
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item"><a href="student-dashboard.html" class="nav-link">
+                        <i class="fas fa-graduation-cap"></i> <span data-i18n="nav-students">Students</span>
+                    </a></li>
+                <li class="nav-item"><a href="farmer-dashboard.html" class="nav-link">
+                        <i class="fas fa-seedling"></i> <span data-i18n="nav-farmers">Farmers</span>
+                    </a></li>
+                <li class="nav-item"><a href="jobseeker-dashboard.html" class="nav-link active">
+                        <i class="fas fa-briefcase"></i> <span data-i18n="nav-jobseekers">Job Seekers</span>
+                    </a></li>
+                <li class="nav-item dropdown-lang">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i> English <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <a href="#" data-lang="en" class="lang-option active">English</a>
+                        <a href="#" data-lang="hi" class="lang-option">हिन्दी (Hindi)</a>
+                        <a href="#" data-lang="te" class="lang-option">తెలుగు (Telugu)</a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown nav-profile-right">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        <span class="user-avatar jobseeker-bg">
+                            <i class="fas fa-user"></i>
+                        </span>
+                        <span id="userName">My Account</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html">My Profile</a></li>
+                        <li><a href="#saved">Saved Items</a></li>
+                        <li><a href="#settings">Settings</a></li>
+                        <li><a href="#" onclick="logout(); return false;">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Hero Section -->
+    <section class="dashboard-hero">
+        <div class="dashboard-hero-split dashboard-hero-image-left">
+            <!-- Left Side - Image -->
+            <div class="dashboard-hero-image">
+                <img src="job-seeker.jpeg" alt="Job Seeker Success" class="hero-dashboard-img">
+            </div>
+
+            <!-- Right Side - Welcome Text -->
+            <div class="dashboard-hero-content">
+                <div class="hero-badge job-badge">
+                    <i class="fas fa-briefcase"></i>
+                    Job Seeker Dashboard
+                </div>
+                <h1 class="dashboard-hero-title">
+                    Welcome, <span class="text-saffron" id="userNameHero">Future Leader</span>!
+                </h1>
+                <p class="dashboard-hero-subtitle">
+                    Your journey to a dream career starts here. Explore opportunities and build your future.
+                </p>
+                <div class="dashboard-quick-stats">
+                    <div class="quick-stat">
+                        <div class="quick-stat-number">10k+</div>
+                        <div class="quick-stat-label">Govt Jobs</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-number">500+</div>
+                        <div class="quick-stat-label">Courses</div>
+                    </div>
+                </div>
+                <div class="dashboard-hero-actions">
+                    <button class="btn btn-primary" data-open-chat>
+                        <i class="fas fa-robot"></i> Career AI Coach
+                    </button>
+                    <button class="btn btn-outline" onclick="openRecommendationsModal()"
+                        style="background: #22c55e; border-color: #22c55e; color: white;">
+                        <i class="fas fa-star"></i> Best Jobs For You
+                    </button>
+                    <button class="btn btn-secondary" onclick="openOutcomesModal()"
+                        style="background: #3b82f6; border-color: #3b82f6; color: white;">
+                        <i class="fas fa-chart-line"></i> My Progress
+                    </button>
+                </div>
+
+                <!-- Quick Feature Buttons -->
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; font-size: 0.9rem;">
+                    <button class="btn btn-mini" onclick="openBookmarksModal()"
+                        style="background: #f59e0b; border: none; padding: 0.5rem 1rem; font-size: 0.85rem;">
+                        <i class="fas fa-bookmark"></i> Saved Jobs
+                    </button>
+                    <button class="btn btn-mini" onclick="openAnalyticsDashboard()"
+                        style="background: #8b5cf6; border: none; padding: 0.5rem 1rem; font-size: 0.85rem;">
+                        <i class="fas fa-chart-bar"></i> Community Stats
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions (Side-by-Side Compact) -->
+    <section class="quick-actions-section" style="padding: 2rem 0;">
+        <div class="container">
+            <div class="quick-actions-grid-premium compact-row">
+                <div class="quick-action-card-new compact">
+                    <div class="qa-icon-wrap job-color">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h4>Build Resume</h4>
+                    <p>Create ATS-friendly professional resume</p>
+                    <button class="btn btn-outline btn-xs">Start Now →</button>
+                </div>
+                <div class="quick-action-card-new compact">
+                    <div class="qa-icon-wrap job-color">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h4>Skill Tests</h4>
+                    <p>Assess your abilities and get certified</p>
+                    <button class="btn btn-outline btn-xs">Take Test →</button>
+                </div>
+                <div class="quick-action-card-new compact">
+                    <div class="qa-icon-wrap job-color">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h4>Interview Prep</h4>
+                    <p>Practice common questions and answers</p>
+                    <button class="btn btn-outline btn-xs">Start Prep →</button>
+                </div>
+                <div class="quick-action-card-new compact">
+                    <div class="qa-icon-wrap job-color">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h4>Career Counselling</h4>
+                    <p>Get expert guidance for your path</p>
+                    <button class="btn btn-outline btn-xs">Book Session →</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Government Jobs Section -->
+        <section class="govt-jobs-section" id="govt-jobs">
+            <div class="container">
+                <div class="section-header-dashboard">
+                    <h2 class="section-title" data-i18n="dashboard-jobs">Government Job Opportunities</h2>
+                    <p class="section-subtitle">Verified career opportunities in Central & State Departments</p>
+                </div>
+
+                <div class="jobs-list">
+                    <!-- Job 1: SSC CGL -->
+                    <div class="job-item">
+                        <div class="job-header">
+                            <div>
+                                <h3 class="job-role">SSC CGL (Group B & C)</h3>
+                                <p class="job-company"><i class="fas fa-building"></i> Staff Selection Commission, Govt
+                                    of
+                                    India</p>
+                            </div>
+                            <div class="job-salary">₹44,900 - ₹1,42,400</div>
+                        </div>
+                        <div class="job-tags">
+                            <span class="job-tag">Government</span>
+                            <span class="job-tag">Graduate</span>
+                            <span class="job-tag">Permanent</span>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Vacancies</strong>
+                                <span>17,727 Posts</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Age Limit</strong>
+                                <span>18 - 32 Years</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Selection</strong>
+                                <span>Tier I & II Exams</span>
+                            </div>
+                        </div>
+                        <div class="job-actions">
+                            <a href="https://ssc.gov.in/" target="_blank" class="btn btn-primary btn-small">Apply on SSC
+                                Portal <i class="fas fa-external-link-alt"></i></a>
+                            <button class="btn btn-outline btn-small">Save Job</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Job 2: Railway RRB NTPC -->
+                <div class="job-item" style="border-left-color: #f59e0b;">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-role">RRB NTPC (Non-Technical)</h3>
+                            <p class="job-company"><i class="fas fa-train"></i> Railway Recruitment Board, Indian
+                                Railways
+                            </p>
+                        </div>
+                        <div class="job-salary">₹21,700 - ₹35,400</div>
+                    </div>
+                    <div class="job-tags">
+                        <span class="job-tag">Railways</span>
+                        <span class="job-tag">12th / Graduate</span>
+                        <span class="job-tag">Central Gov</span>
+                    </div>
+                    <div class="scholarship-criteria">
+                        <div class="criteria-item">
+                            <strong>Vacancies</strong>
+                            <span>11,558 Posts</span>
+                        </div>
+                        <div class="criteria-item">
+                            <strong>Age Limit</strong>
+                            <span>18 - 33 Years</span>
+                        </div>
+                        <div class="criteria-item">
+                            <strong>Selection</strong>
+                            <span>CBT I & II</span>
+                        </div>
+                    </div>
+                    <div class="job-actions">
+                        <a href="https://indianrailways.gov.in/" target="_blank" class="btn btn-primary btn-small">Apply
+                            on
+                            RRB
+                            Portal <i class="fas fa-external-link-alt"></i></a>
+                        <button class="btn btn-outline btn-small">Save</button>
+                    </div>
+                </div>
+
+                <div class="job-card govt-job">
+                    <div class="job-header-row">
+                        <div class="job-badge">GOVT</div>
+                        <div class="job-bookmark">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="job-title-section">
+                        <h3 class="job-title">IBPS Clerk - Banking Sector Recruitment</h3>
+                        <p class="job-organization">Institute of Banking Personnel Selection</p>
+                    </div>
+                    <div class="job-description">
+                        <p>Clerical cadre positions in public sector banks including SBI, PNB, Canara Bank, Bank of
+                            Baroda, and others across India.</p>
+                    </div>
+                    <div class="job-details-grid">
+                        <div class="job-detail">
+                            <strong>Vacancies:</strong> 8000+ Posts
+                        </div>
+                        <div class="job-detail">
+                            <strong>Qualification:</strong> Graduate (Any stream)
+                        </div>
+                        <div class="job-detail">
+                            <strong>Age:</strong> 20-28 years
+                        </div>
+                        <div class="job-detail">
+                            <strong>Salary:</strong> ₹19,900 - ₹46,000
+                        </div>
+                        <div class="job-detail">
+                            <strong>Application:</strong> Rolling basis
+                        </div>
+                        <div class="job-detail">
+                            <strong>Selection:</strong> Prelims + Mains + Interview
+                        </div>
+                    </div>
+                    <div class="job-actions">
+                        <a href="https://www.ibps.in/" target="_blank" class="btn btn-primary btn-small">Apply on IBPS
+                            <i class="fas fa-external-link-alt"></i></a>
+                        <button class="btn btn-outline btn-small">Save</button>
+                    </div>
+                </div>
+
+                <div class="job-card govt-job">
+                    <div class="job-header-row">
+                        <div class="job-badge">GOVT</div>
+                        <div class="job-bookmark">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="job-title-section">
+                        <h3 class="job-title">Indian Army - Agniveer Recruitment</h3>
+                        <p class="job-organization">Indian Army (Agnipath Scheme)</p>
+                    </div>
+                    <div class="job-description">
+                        <p>Recruitment under Agnipath scheme for General Duty, Technical, and Clerk positions in the
+                            Indian Army with 4-year service commitment.</p>
+                    </div>
+                    <div class="job-details-grid">
+                        <div class="job-detail">
+                            <strong>Vacancies:</strong> 40,000+ Posts
+                        </div>
+                        <div class="job-detail">
+                            <strong>Qualification:</strong> 10th/12th
+                        </div>
+                        <div class="job-detail">
+                            <strong>Age:</strong> 17.5 - 21 years
+                        </div>
+                        <div class="job-detail">
+                            <strong>Stipend:</strong> ₹30,000 - ₹40,000/month
+                        </div>
+                        <div class="job-detail">
+                            <strong>Application:</strong> Online (Rolling)
+                        </div>
+                        <div class="job-detail">
+                            <strong>Selection:</strong> Physical Test + Written
+                        </div>
+                    </div>
+                    <div class="job-actions">
+                        <a href="https://agnipathvayu.cdac.in/" target="_blank" class="btn btn-primary btn-small">Apply
+                            Now <i class="fas fa-external-link-alt"></i></a>
+                        <button class="btn btn-outline btn-small">Save</button>
+                    </div>
+                </div>
+
+                <div class="job-card govt-job">
+                    <div class="job-header-row">
+                        <div class="job-badge">GOVT</div>
+                        <div class="job-bookmark">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="job-title-section">
+                        <h3 class="job-title">Teaching Jobs - DSSSB, KVS, NVS</h3>
+                        <p class="job-organization">Various Education Boards & Ministries</p>
+                    </div>
+                    <div class="job-description">
+                        <p>Primary & Secondary Teacher positions in Delhi schools (DSSSB), Kendriya Vidyalayas (KVS),
+                            and Navodaya Vidyalayas (NVS).</p>
+                    </div>
+                    <div class="job-details-grid">
+                        <div class="job-detail">
+                            <strong>Vacancies:</strong> 15,000+ Posts
+                        </div>
+                        <div class="job-detail">
+                            <strong>Qualification:</strong> B.Ed/D.El.Ed + Graduation
+                        </div>
+                        <div class="job-detail">
+                            <strong>Age:</strong> Up to 30-35 years
+                        </div>
+                        <div class="job-detail">
+                            <strong>Salary:</strong> ₹35,400 - ₹1,12,400
+                        </div>
+                        <div class="job-detail">
+                            <strong>Application:</strong> Various deadlines
+                        </div>
+                        <div class="job-detail">
+                            <strong>Selection:</strong> CTET/TET + Interview
+                        </div>
+                    </div>
+                    <div class="job-actions">
+                        <a href="https://www.dsssb.delhi.gov.in/" target="_blank"
+                            class="btn btn-primary btn-small">Apply on DSSSB <i
+                                class="fas fa-external-link-alt"></i></a>
+                        <button class="btn btn-outline btn-small">Save</button>
+                    </div>
+
+                    <div class="job-card govt-job">
+                        <div class="job-header-row">
+                            <div class="job-badge">GOVT</div>
+                            <div class="job-bookmark">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="job-title-section">
+                            <h3 class="job-title">UPSC Civil Services Examination (IAS/IPS/IFS)</h3>
+                            <p class="job-organization">Union Public Service Commission</p>
+                        </div>
+                        <div class="job-description">
+                            <p>Recruitment for elite administrative positions including IAS, IPS, IFS and 20 other All
+                                India Services through competitive examination.</p>
+                        </div>
+                        <div class="job-details-grid">
+                            <div class="job-detail">
+                                <strong>Vacancies:</strong> 1000+ Posts
+                            </div>
+                            <div class="job-detail">
+                                <strong>Qualification:</strong> Any Graduate
+                            </div>
+                            <div class="job-detail">
+                                <strong>Age:</strong> 21-32 years
+                            </div>
+                            <div class="job-detail">
+                                <strong>Salary:</strong> ₹56,100 - ₹2,50,000
+                            </div>
+                            <div class="job-detail">
+                                <strong>Application:</strong> Annual notification
+                            </div>
+                            <div class="job-detail">
+                                <strong>Selection:</strong> Prelims + Mains + Interview
+                            </div>
+                        </div>
+                        <div class="job-actions">
+                            <a href="https://www.upsc.gov.in/" target="_blank" class="btn btn-primary btn-small">Visit
+                                UPSC <i class="fas fa-external-link-alt"></i></a>
+                            <button class="btn btn-outline btn-small">Save</button>
+                        </div>
+                    </div>
+
+                    <div class="job-card govt-job">
+                        <div class="job-header-row">
+                            <div class="job-badge">GOVT</div>
+                            <div class="job-bookmark">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="job-title-section">
+                            <h3 class="job-title">SSC Combined Graduate Level (CGL) Exam</h3>
+                            <p class="job-organization">Staff Selection Commission</p>
+                        </div>
+                        <div class="job-description">
+                            <p>Recruitment for various Group B & C central government positions including Auditor,
+                                Inspector, Assistant, and other administrative roles.</p>
+                        </div>
+                        <div class="job-details-grid">
+                            <div class="job-detail">
+                                <strong>Vacancies:</strong> 5000+ Posts
+                            </div>
+                            <div class="job-detail">
+                                <strong>Qualification:</strong> Graduate (12th Pass)
+                            </div>
+                            <div class="job-detail">
+                                <strong>Age:</strong> 18-30 years
+                            </div>
+                            <div class="job-detail">
+                                <strong>Salary:</strong> ₹25,500 - ₹81,100
+                            </div>
+                            <div class="job-detail">
+                                <strong>Application:</strong> Twice yearly
+                            </div>
+                            <div class="job-detail">
+                                <strong>Selection:</strong> Tier I, II, III & IV
+                            </div>
+                        </div>
+                        <div class="job-actions">
+                            <a href="https://ssc.nic.in/" target="_blank" class="btn btn-primary btn-small">Apply on SSC
+                                <i class="fas fa-external-link-alt"></i></a>
+                            <button class="btn btn-outline btn-small">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="load-more-section">
+                <button class="btn btn-outline">Load More Government Jobs</button>
+            </div>
+            </div>
+        </section>
+
+        <!-- Private Sector Jobs -->
+        <section class="private-jobs-section" id="private-jobs">
+            <div class="container">
+                <div class="section-header-dashboard">
+                    <h2 class="section-title">Private Sector Opportunities</h2>
+                    <p class="section-subtitle">Latest high-paying job openings from top multinational companies</p>
+                </div>
+
+                <div class="jobs-grid-compact">
+                    <div class="job-card-compact">
+                        <div class="company-logo-placeholder">TCS</div>
+                        <h4 class="job-title-compact">Software Developer - Fresher</h4>
+                        <div class="company-name">Tata Consultancy Services</div>
+                        <div class="job-meta-compact">
+                            <span>💼 Full-Time</span>
+                            <span>📍 Multiple Locations</span>
+                            <span>💰 ₹3.5-4.5 LPA</span>
+                        </div>
+                        <div class="job-tags">
+                            <span class="tag">B.Tech</span>
+                            <span class="tag">Fresher</span>
+                            <span class="tag">IT</span>
+                        </div>
+                        <button class="btn btn-primary btn-small btn-block">Apply Now</button>
+                    </div>
+
+                    <div class="job-card-compact">
+                        <div class="company-logo-placeholder">HDFC</div>
+                        <h4 class="job-title-compact">Relationship Manager</h4>
+                        <div class="company-name">HDFC Bank</div>
+                        <div class="job-meta-compact">
+                            <span>💼 Full-Time</span>
+                            <span>📍 Pan India</span>
+                            <span>💰 ₹4-6 LPA</span>
+                        </div>
+                        <div class="job-tags">
+                            <span class="tag">MBA/Graduate</span>
+                            <span class="tag">Sales</span>
+                        </div>
+                        <button class="btn btn-primary btn-small btn-block">Apply Now</button>
+                    </div>
+
+                    <div class="job-card-compact">
+                        <div class="company-logo-placeholder">WIP</div>
+                        <h4 class="job-title-compact">Business Development Executive</h4>
+                        <div class="company-name">Wipro Limited</div>
+                        <div class="job-meta-compact">
+                            <span>💼 Full-Time</span>
+                            <span>📍 Bangalore, Pune</span>
+                            <span>💰 ₹3-5 LPA</span>
+                        </div>
+                        <div class="job-tags">
+                            <span class="tag">Any Graduate</span>
+                            <span class="tag">0-2 Yrs</span>
+                        </div>
+                        <button class="btn btn-primary btn-small btn-block">Apply Now</button>
+                    </div>
+
+                    <div class="job-card-compact">
+                        <div class="company-logo-placeholder">REL</div>
+                        <h4 class="job-title-compact">Sales & Marketing Associate</h4>
+                        <div class="company-name">Reliance Retail</div>
+                        <div class="job-meta-compact">
+                            <span>💼 Full-Time</span>
+                            <span>📍 Multiple Cities</span>
+                            <span>💰 ₹2.5-4 LPA</span>
+                        </div>
+                        <div class="job-tags">
+                            <span class="tag">12th/Graduate</span>
+                            <span class="tag">Retail</span>
+                        </div>
+                        <button class="btn btn-primary btn-small btn-block">Apply Now</button>
+                    </div>
+
+                    <div class="job-card-compact">
+                        <div class="company-logo-placeholder">AMA</div>
+                        <h4 class="job-title-compact">Warehouse Associate</h4>
+                        <div class="company-name">Amazon India</div>
+                        <div class="job-meta-compact">
+                            <span>💼 Full-Time</span>
+                            <span>📍 Various Locations</span>
+                            <span>💰 ₹2-3.5 LPA</span>
+                        </div>
+                        <div class="job-tags">
+                            <span class="tag">10th+</span>
+                            <span class="tag">Operations</span>
+                        </div>
+                        <button class="btn btn-primary btn-small btn-block">Apply Now</button>
+                    </div>
+
+                    <div class="job-card-compact">
+                        <div class="company-logo-placeholder">INF</div>
+                        <h4 class="job-title-compact">System Engineer - Fresher</h4>
+                        <div class="company-name">Infosys Limited</div>
+                        <div class="job-meta-compact">
+                            <span>💼 Full-Time</span>
+                            <span>📍 Mysore, Bangalore</span>
+                            <span>💰 ₹3.5-4 LPA</span>
+                        </div>
+                        <div class="job-tags">
+                            <span class="tag">B.E/B.Tech</span>
+                            <span class="tag">Fresher</span>
+                        </div>
+                        <button class="btn btn-primary btn-small btn-block">Apply Now</button>
+                    </div>
+                </div>
+
+                <div class="load-more-section">
+                    <button class="btn btn-outline">Browse More Private Jobs</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Entrepreneurship & Self-Employment -->
+        <section class="entrepreneur-section" id="entrepreneurship">
+            <div class="container">
+                <div class="section-header-dashboard">
+                    <h2 class="section-title">Entrepreneurship & Self-Employment</h2>
+                    <p class="section-subtitle">Launch your own venture with expert mentorship and government funding
+                    </p>
+                </div>
+
+                <div class="schemes-grid">
+                    <div class="scheme-card">
+                        <div class="scheme-header">
+                            <div class="scheme-icon central">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                    <polyline points="2 17 12 22 22 17"></polyline>
+                                    <polyline points="2 12 12 17 22 12"></polyline>
+                                </svg>
+                            </div>
+                            <div class="scheme-level">Central Scheme</div>
+                        </div>
+                        <h3 class="scheme-title">Pradhan Mantri Mudra Yojana (PMMY)</h3>
+                        <p class="scheme-description">Collateral-free loans for small businesses and entrepreneurs to
+                            start
+                            or expand non-corporate, non-farm income-generating activities.</p>
+                        <div class="scheme-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Loan Amount:</span>
+                                <span class="detail-value">Up to ₹10 Lakhs</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Categories:</span>
+                                <span class="detail-value">Shishu, Kishor, Tarun</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Collateral:</span>
+                                <span class="detail-value">Not Required</span>
+                            </div>
+                        </div>
+                        <div class="scheme-actions">
+                            <button class="btn btn-primary btn-small">Apply for Loan</button>
+                            <button class="btn btn-text">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="scheme-card">
+                        <div class="scheme-header">
+                            <div class="scheme-icon central">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                    <polyline points="2 17 12 22 22 17"></polyline>
+                                    <polyline points="2 12 12 17 22 12"></polyline>
+                                </svg>
+                            </div>
+                            <div class="scheme-level">Central Scheme</div>
+                        </div>
+                        <h3 class="scheme-title">Startup India Initiative</h3>
+                        <p class="scheme-description">Comprehensive support for startups including tax benefits, funding
+                            support, fast-track patent examination, and simplified compliance.</p>
+                        <div class="scheme-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Benefits:</span>
+                                <span class="detail-value">Tax exemption, Funding, Mentorship</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Eligibility:</span>
+                                <span class="detail-value">Innovative business idea</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Support:</span>
+                                <span class="detail-value">Incubation, Networking</span>
+                            </div>
+                        </div>
+                        <div class="scheme-actions">
+                            <button class="btn btn-primary btn-small">Register Startup</button>
+                            <button class="btn btn-text">Details</button>
+                        </div>
+                    </div>
+
+                    <div class="scheme-card">
+                        <div class="scheme-header">
+                            <div class="scheme-icon central">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                    <polyline points="2 17 12 22 22 17"></polyline>
+                                    <polyline points="2 12 12 17 22 12"></polyline>
+                                </svg>
+                            </div>
+                            <div class="scheme-level">Central Scheme</div>
+                        </div>
+                        <h3 class="scheme-title">Stand-Up India Scheme</h3>
+                        <p class="scheme-description">Bank loans for SC/ST and women entrepreneurs to set up greenfield
+                            enterprises in manufacturing, services, or trading sectors.</p>
+                        <div class="scheme-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Loan Range:</span>
+                                <span class="detail-value">₹10 Lakhs - ₹1 Crore</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">For:</span>
+                                <span class="detail-value">SC/ST, Women entrepreneurs</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Repayment:</span>
+                                <span class="detail-value">Up to 7 years</span>
+                            </div>
+                        </div>
+                        <div class="scheme-actions">
+                            <button class="btn btn-primary btn-small">Apply</button>
+                            <button class="btn btn-text">Eligibility</button>
+                        </div>
+                    </div>
+
+                    <div class="scheme-card">
+                        <div class="scheme-header">
+                            <div class="scheme-icon central">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                    <polyline points="2 17 12 22 22 17"></polyline>
+                                    <polyline points="2 12 12 17 22 12"></polyline>
+                                </svg>
+                            </div>
+                            <div class="scheme-level">Central Scheme</div>
+                        </div>
+                        <h3 class="scheme-title">PM Employment Generation Programme (PMEGP)</h3>
+                        <p class="scheme-description">Credit-linked subsidy programme for generating self-employment in
+                            rural and urban areas through micro-enterprises.</p>
+                        <div class="scheme-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Subsidy:</span>
+                                <span class="detail-value">15-35% of project cost</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Max Subsidy:</span>
+                                <span class="detail-value">₹25 Lakhs (Manufacturing)</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">For:</span>
+                                <span class="detail-value">New micro-enterprises</span>
+                            </div>
+                        </div>
+                        <div class="scheme-actions">
+                            <button class="btn btn-primary btn-small">Apply Now</button>
+                            <button class="btn btn-text">Info</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-section skill-courses-section">
+            <div class="container">
+                <div class="section-header-dashboard">
+                    <h2 class="section-title">Skill Development Programs</h2>
+                    <p class="section-subtitle">Industry-recognized training programs to fast-track your career growth
+                    </p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                        </div>
+                        <h4 class="skill-title">Digital Skills Training</h4>
+                        <p class="skill-description">Learn computer basics, MS Office, internet usage, and digital
+                            literacy
+                            under PMKVY scheme.</p>
+                        <div class="skill-meta">
+                            <span>⏱️ 3 months</span>
+                            <span>💰 Free</span>
+                            <span>📜 Certificate</span>
+                        </div>
+                        <button class="btn btn-outline btn-small">Enroll Now</button>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                                <polyline points="17 2 12 7 7 2"></polyline>
+                            </svg>
+                        </div>
+                        <h4 class="skill-title">Retail Management</h4>
+                        <p class="skill-description">Training in sales, customer service, inventory management for
+                            retail
+                            sector jobs.</p>
+                        <div class="skill-meta">
+                            <span>⏱️ 2 months</span>
+                            <span>💰 Free</span>
+                            <span>🎯 Placement</span>
+                        </div>
+                        <button class="btn btn-outline btn-small">Join Program</button>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h4 class="skill-title">Electrician / Plumber ITI</h4>
+                        <p class="skill-description">Industrial Training Institute courses for skilled trades with
+                            hands-on
+                            training.</p>
+                        <div class="skill-meta">
+                            <span>⏱️ 1-2 years</span>
+                            <span>💰 Free/Stipend</span>
+                            <span>🏭 Industry</span>
+                        </div>
+                        <button class="btn btn-outline btn-small">Apply</button>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="skill-title">Communication & Soft Skills</h4>
+                        <p class="skill-description">English speaking, personality development, interview skills for
+                            better
+                            job prospects.</p>
+                        <div class="skill-meta">
+                            <span>⏱️ 1 month</span>
+                            <span>💰 Free</span>
+                            <span>✨ Confidence</span>
+                        </div>
+                        <button class="btn btn-outline btn-small">Start Learning</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- AI Assistant CTA -->
+    <section class="ai-assistant-section">
+        <div class="container">
+            <div class="ai-assistant-card">
+                <div class="ai-assistant-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </div>
+                <div class="ai-assistant-content">
+                    <h3 class="ai-assistant-title">Confused about career path?</h3>
+                    <p class="ai-assistant-text">Our AI career counselor can help you identify the best job
+                        opportunities based on your skills, education, and interests. Get personalized job
+                        recommendations and application guidance.</p>
+                </div>
+                <button class="btn btn-primary btn-large">Get Career Guidance</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Search Dashboard -->
+    <section class="dashboard-section job-search-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-search"></i> Advanced Job Search
+                </h2>
+            </div>
+            <div class="search-filters">
+                <div class="filter-group">
+                    <label>Job Category</label>
+                    <select>
+                        <option>All Categories</option>
+                        <option>Government Jobs</option>
+                        <option>Banking & Finance</option>
+                        <option>IT & Technology</option>
+                        <option>Civil Services</option>
+                        <option>Healthcare</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Location</label>
+                    <select>
+                        <option>All Locations</option>
+                        <option>Delhi</option>
+                        <option>Mumbai</option>
+                        <option>Bangalore</option>
+                        <option>Hyderabad</option>
+                        <option>Chennai</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Experience Level</label>
+                    <select>
+                        <option>All Levels</option>
+                        <option>Freshers</option>
+                        <option>Entry Level (0-2 years)</option>
+                        <option>Mid Level (2-5 years)</option>
+                        <option>Senior (5+ years)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Salary Range</label>
+                    <select>
+                        <option>Any Salary</option>
+                        <option>₹3 - 5 Lakhs</option>
+                        <option>₹5 - 10 Lakhs</option>
+                        <option>₹10 - 15 Lakhs</option>
+                        <option>₹15+ Lakhs</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Government Jobs Section -->
+    <section class="dashboard-section govt-jobs-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-building"></i> Government & PSU Jobs (1000+ Openings)
+                </h2>
+            </div>
+            <div class="jobs-grid">
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3>Union Bank of India - Specialist Officer</h3>
+                        <div class="job-meta">
+                            <span class="job-type">Government Job</span>
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> Pan India</span>
+                        </div>
+                    </div>
+                    <div class="job-details">
+                        <div class="detail">
+                            <span class="label">Positions:</span>
+                            <span class="value">150</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Salary:</span>
+                            <span class="value">₹36,000 - ₹50,000/month</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Experience:</span>
+                            <span class="value">2-5 years</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Last Date:</span>
+                            <span class="value">Feb 28, 2026</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block">Apply Now</button>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3>ISRO - Engineer (Electronics)</h3>
+                        <div class="job-meta">
+                            <span class="job-type">Government Job</span>
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> Bangalore</span>
+                        </div>
+                    </div>
+                    <div class="job-details">
+                        <div class="detail">
+                            <span class="label">Positions:</span>
+                            <span class="value">45</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Salary:</span>
+                            <span class="value">₹56,100 - ₹90,000/month</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Experience:</span>
+                            <span class="value">Freshers accepted</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Last Date:</span>
+                            <span class="value">Mar 15, 2026</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block">Apply Now</button>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3>Railway Recruitment Board - RRB NTPC</h3>
+                        <div class="job-meta">
+                            <span class="job-type">Government Job</span>
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> All India</span>
+                        </div>
+                    </div>
+                    <div class="job-details">
+                        <div class="detail">
+                            <span class="label">Positions:</span>
+                            <span class="value">6000+</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Salary:</span>
+                            <span class="value">₹19,900 - ₹35,400/month</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Experience:</span>
+                            <span class="value">Freshers accepted</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Last Date:</span>
+                            <span class="value">Ongoing</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block">Apply Now</button>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3>SSC - CGL (Combined Graduate Level)</h3>
+                        <div class="job-meta">
+                            <span class="job-type">Government Job</span>
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> Pan India</span>
+                        </div>
+                    </div>
+                    <div class="job-details">
+                        <div class="detail">
+                            <span class="label">Positions:</span>
+                            <span class="value">5000+</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Salary:</span>
+                            <span class="value">₹25,000 - ₹47,000/month</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Experience:</span>
+                            <span class="value">Freshers accepted</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Last Date:</span>
+                            <span class="value">Mar 31, 2026</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block">Apply Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Private Sector Jobs -->
+    <section class="dashboard-section private-jobs-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-laptop"></i> Private Sector Jobs (500+ New)
+                </h2>
+            </div>
+            <div class="jobs-grid">
+                <div class="job-card featured">
+                    <span class="featured-badge">New</span>
+                    <div class="job-header">
+                        <h3>Google - Software Engineer</h3>
+                        <div class="job-meta">
+                            <span class="job-type">Tech Company</span>
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> Bangalore</span>
+                        </div>
+                    </div>
+                    <div class="job-details">
+                        <div class="detail">
+                            <span class="label">Positions:</span>
+                            <span class="value">20</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Salary:</span>
+                            <span class="value">₹50,000 - ₹80,000/month</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Experience:</span>
+                            <span class="value">Freshers to 3 years</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Last Date:</span>
+                            <span class="value">Feb 10, 2026</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block">Apply Now</button>
+                </div>
+
+                <div class="job-card featured">
+                    <span class="featured-badge">New</span>
+                    <div class="job-header">
+                        <h3>Amazon - Business Analyst</h3>
+                        <div class="job-meta">
+                            <span class="job-type">Tech Company</span>
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> Hyderabad</span>
+                        </div>
+                    </div>
+                    <div class="job-details">
+                        <div class="detail">
+                            <span class="label">Positions:</span>
+                            <span class="value">30</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Salary:</span>
+                            <span class="value">₹40,000 - ₹65,000/month</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Experience:</span>
+                            <span class="value">Freshers to 2 years</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Last Date:</span>
+                            <span class="value">Feb 14, 2026</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block">Apply Now</button>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3>TCS - Graduate Engineer Trainee</h3>
+                        <div class="job-meta">
+                            <span class="job-type">IT Company</span>
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> Pan India</span>
+                        </div>
+                    </div>
+                    <div class="job-details">
+                        <div class="detail">
+                            <span class="label">Positions:</span>
+                            <span class="value">500+</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Salary:</span>
+                            <span class="value">₹30,000 - ₹40,000/month</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Experience:</span>
+                            <span class="value">Freshers</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Last Date:</span>
+                            <span class="value">Rolling basis</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block">Apply Now</button>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3>Infosys - Fullstack Developer</h3>
+                        <div class="job-meta">
+                            <span class="job-type">IT Company</span>
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> Pune</span>
+                        </div>
+                    </div>
+                    <div class="job-details">
+                        <div class="detail">
+                            <span class="label">Positions:</span>
+                            <span class="value">100</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Salary:</span>
+                            <span class="value">₹35,000 - ₹55,000/month</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Experience:</span>
+                            <span class="value">1-3 years</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Last Date:</span>
+                            <span class="value">Feb 20, 2026</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block">Apply Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Tracker -->
+    <section class="dashboard-section application-tracker-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-file-alt"></i> My Applications & Status
+                </h2>
+            </div>
+            <div class="tracker-list">
+                <div class="tracker-item status-interview">
+                    <div class="tracker-company">
+                        <h4>Google - Software Engineer</h4>
+                        <p class="company-name">Google India</p>
+                    </div>
+                    <div class="tracker-timeline">
+                        <div class="timeline-stage completed">
+                            <span class="stage-name">Applied</span>
+                            <span class="stage-date">Jan 28</span>
+                        </div>
+                        <div class="timeline-stage completed">
+                            <span class="stage-name">Resume Review</span>
+                            <span class="stage-date">Feb 1</span>
+                        </div>
+                        <div class="timeline-stage completed">
+                            <span class="stage-name">Phone Screen</span>
+                            <span class="stage-date">Feb 3</span>
+                        </div>
+                        <div class="timeline-stage active">
+                            <span class="stage-name">Interview</span>
+                            <span class="stage-date">Scheduled</span>
+                        </div>
+                        <div class="timeline-stage pending">
+                            <span class="stage-name">Offer</span>
+                            <span class="stage-date">Pending</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm">View Details</button>
+                </div>
+
+                <div class="tracker-item status-under-review">
+                    <div class="tracker-company">
+                        <h4>Amazon - Business Analyst</h4>
+                        <p class="company-name">Amazon India</p>
+                    </div>
+                    <div class="tracker-timeline">
+                        <div class="timeline-stage completed">
+                            <span class="stage-name">Applied</span>
+                            <span class="stage-date">Feb 1</span>
+                        </div>
+                        <div class="timeline-stage active">
+                            <span class="stage-name">Resume Review</span>
+                            <span class="stage-date">In Progress</span>
+                        </div>
+                        <div class="timeline-stage pending">
+                            <span class="stage-name">Phone Screen</span>
+                            <span class="stage-date">Pending</span>
+                        </div>
+                        <div class="timeline-stage pending">
+                            <span class="stage-name">Interview</span>
+                            <span class="stage-date">Pending</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm">View Details</button>
+                </div>
+
+                <div class="tracker-item status-applied">
+                    <div class="tracker-company">
+                        <h4>TCS - Graduate Engineer Trainee</h4>
+                        <p class="company-name">TCS India</p>
+                    </div>
+                    <div class="tracker-timeline">
+                        <div class="timeline-stage completed">
+                            <span class="stage-name">Applied</span>
+                            <span class="stage-date">Feb 2</span>
+                        </div>
+                        <div class="timeline-stage pending">
+                            <span class="stage-name">Resume Review</span>
+                            <span class="stage-date">Pending</span>
+                        </div>
+                        <div class="timeline-stage pending">
+                            <span class="stage-name">Phone Screen</span>
+                            <span class="stage-date">Pending</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interview Preparation -->
+    <section class="dashboard-section interview-prep-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-microphone"></i> Interview Preparation Resources
+                </h2>
+            </div>
+            <div class="prep-grid">
+                <div class="prep-card">
+                    <div class="prep-icon"><i class="fas fa-code"></i></div>
+                    <h3>Coding Interview Prep</h3>
+                    <p>Master algorithms and data structures</p>
+                    <ul class="prep-list">
+                        <li><i class="fas fa-check"></i> 200+ Coding Problems</li>
+                        <li><i class="fas fa-check"></i> Video Solutions</li>
+                        <li><i class="fas fa-check"></i> Mock Interviews</li>
+                    </ul>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Start
+                        Practice</button>
+                </div>
+
+                <div class="prep-card">
+                    <div class="prep-icon"><i class="fas fa-comments"></i></div>
+                    <h3>HR Interview Guide</h3>
+                    <p>Common questions and best answers</p>
+                    <ul class="prep-list">
+                        <li><i class="fas fa-check"></i> 100+ HR Questions</li>
+                        <li><i class="fas fa-check"></i> Sample Answers</li>
+                        <li><i class="fas fa-check"></i> Tips & Tricks</li>
+                    </ul>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">View Guide</button>
+                </div>
+
+                <div class="prep-card">
+                    <div class="prep-icon"><i class="fas fa-user-tie"></i></div>
+                    <h3>System Design</h3>
+                    <p>For senior and expert interviews</p>
+                    <ul class="prep-list">
+                        <li><i class="fas fa-check"></i> 20+ Design Patterns</li>
+                        <li><i class="fas fa-check"></i> Real-world Examples</li>
+                        <li><i class="fas fa-check"></i> Video Tutorials</li>
+                    </ul>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Learn</button>
+                </div>
+
+                <div class="prep-card">
+                    <div class="prep-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h3>Behavioral Questions</h3>
+                    <p>STAR method and storytelling</p>
+                    <ul class="prep-list">
+                        <li><i class="fas fa-check"></i> STAR Framework</li>
+                        <li><i class="fas fa-check"></i> Success Stories</li>
+                        <li><i class="fas fa-check"></i> Practice Scenarios</li>
+                    </ul>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Prepare</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skill Development Courses -->
+    <section class="dashboard-section skill-courses-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i> Skill Development Courses
+                </h2>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-badge">Trending</div>
+                    <h3>Python for Data Science</h3>
+                    <p class="course-desc">Learn Python for data analysis and visualization</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-video"></i> 45 videos</span>
+                        <span><i class="fas fa-users"></i> 5.2k students</span>
+                        <span><i class="fas fa-star"></i> 4.8/5</span>
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Enroll</button>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-badge">Trending</div>
+                    <h3>Web Development Bootcamp</h3>
+                    <p class="course-desc">Complete MERN stack development course</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-video"></i> 80 videos</span>
+                        <span><i class="fas fa-users"></i> 8.9k students</span>
+                        <span><i class="fas fa-star"></i> 4.9/5</span>
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Enroll</button>
+                </div>
+
+                <div class="course-card">
+                    <h3>AWS Cloud Essentials</h3>
+                    <p class="course-desc">Cloud computing fundamentals and AWS services</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-video"></i> 35 videos</span>
+                        <span><i class="fas fa-users"></i> 2.1k students</span>
+                        <span><i class="fas fa-star"></i> 4.7/5</span>
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Enroll</button>
+                </div>
+
+                <div class="course-card">
+                    <h3>Machine Learning Bootcamp</h3>
+                    <p class="course-desc">AI/ML fundamentals and practical projects</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-video"></i> 60 videos</span>
+                        <span><i class="fas fa-users"></i> 3.4k students</span>
+                        <span><i class="fas fa-star"></i> 4.6/5</span>
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Enroll</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Builder -->
+    <section class="dashboard-section resume-builder-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-file-pdf"></i> Resume & Cover Letter Builder
+                </h2>
+            </div>
+            <div class="builder-grid">
+                <div class="builder-card">
+                    <div class="builder-icon"><i class="fas fa-file"></i></div>
+                    <h3>Resume Builder</h3>
+                    <p>Create professional resume in minutes</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> ATS-optimized templates</li>
+                        <li><i class="fas fa-check"></i> Multiple formats</li>
+                        <li><i class="fas fa-check"></i> Export to PDF/DOCX</li>
+                        <li><i class="fas fa-check"></i> Expert tips</li>
+                    </ul>
+                    <button class="btn btn-primary btn-block" style="margin-top: 1rem;">Create Resume</button>
+                </div>
+
+                <div class="builder-card">
+                    <div class="builder-icon"><i class="fas fa-envelope"></i></div>
+                    <h3>Cover Letter Writer</h3>
+                    <p>Generate tailored cover letters</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> AI-powered writing</li>
+                        <li><i class="fas fa-check"></i> Job-specific content</li>
+                        <li><i class="fas fa-check"></i> Professional templates</li>
+                        <li><i class="fas fa-check"></i> Download ready</li>
+                    </ul>
+                    <button class="btn btn-primary btn-block" style="margin-top: 1rem;">Write Letter</button>
+                </div>
+
+                <div class="builder-card">
+                    <div class="builder-icon"><i class="fas fa-check-double"></i></div>
+                    <h3>Resume Review</h3>
+                    <p>Get expert feedback on your resume</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Expert review</li>
+                        <li><i class="fas fa-check"></i> ATS score</li>
+                        <li><i class="fas fa-check"></i> Detailed feedback</li>
+                        <li><i class="fas fa-check"></i> Improvement tips</li>
+                    </ul>
+                    <button class="btn btn-primary btn-block" style="margin-top: 1rem;">Get Review</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Path Roadmap -->
+    <section class="dashboard-section career-roadmap-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-route"></i> Your Career Roadmap
+                </h2>
+            </div>
+            <div class="roadmap">
+                <div class="roadmap-node completed">
+                    <div class="node-marker"><i class="fas fa-check"></i></div>
+                    <div class="node-content">
+                        <h4>Foundation Phase (Now)</h4>
+                        <p>Build core skills and knowledge</p>
+                        <ul style="margin-top: 0.5rem;">
+                            <li>✓ Complete degree</li>
+                            <li>✓ Learn programming basics</li>
+                            <li>✓ Build portfolio projects</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="roadmap-node active">
+                    <div class="node-marker"><i class="fas fa-circle"></i></div>
+                    <div class="node-content">
+                        <h4>Interview Phase (Current)</h4>
+                        <p>Apply and interview with companies</p>
+                        <ul style="margin-top: 0.5rem;">
+                            <li>→ Apply to jobs</li>
+                            <li>→ Practice interviews</li>
+                            <li>→ Network with professionals</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="roadmap-node pending">
+                    <div class="node-marker"><span>3</span></div>
+                    <div class="node-content">
+                        <h4>First Job Phase</h4>
+                        <p>Get hired and start your career</p>
+                        <ul style="margin-top: 0.5rem;">
+                            <li>→ Secure job offer</li>
+                            <li>→ Onboarding & training</li>
+                            <li>→ Deliver quality work</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="roadmap-node pending">
+                    <div class="node-marker"><span>4</span></div>
+                    <div class="node-content">
+                        <h4>Growth Phase</h4>
+                        <p>Advance your career</p>
+                        <ul style="margin-top: 0.5rem;">
+                            <li>→ Gain experience (2-3 years)</li>
+                            <li>→ Take on leadership</li>
+                            <li>→ Increase salary</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Alerts & Preferences -->
+    <section class="dashboard-section job-alerts-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-bell"></i> Job Alerts & Preferences
+                </h2>
+            </div>
+            <div class="alerts-preferences-grid">
+                <div class="pref-card">
+                    <h3>Active Job Alerts</h3>
+                    <div class="alerts-list">
+                        <div class="alert-item">
+                            <div class="alert-config">
+                                <strong>Google - Software Engineer</strong>
+                                <span class="alert-status active">ON</span>
+                            </div>
+                            <p>Bangalore | ₹50K+ | Freshers</p>
+                        </div>
+                        <div class="alert-item">
+                            <div class="alert-config">
+                                <strong>Amazon - Tech Roles</strong>
+                                <span class="alert-status active">ON</span>
+                            </div>
+                            <p>All India | ₹40K+ | All Levels</p>
+                        </div>
+                        <div class="alert-item">
+                            <div class="alert-config">
+                                <strong>SSC - COMBINED EXAM</strong>
+                                <span class="alert-status active">ON</span>
+                            </div>
+                            <p>Government | 1000+ Posts | Latest</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pref-card">
+                    <h3>Your Preferences</h3>
+                    <div class="preferences-list">
+                        <div class="pref-item">
+                            <span class="pref-label">Preferred Locations:</span>
+                            <span class="pref-value">Delhi, Bangalore, Hyderabad</span>
+                        </div>
+                        <div class="pref-item">
+                            <span class="pref-label">Job Categories:</span>
+                            <span class="pref-value">IT, Banking, Govt Jobs</span>
+                        </div>
+                        <div class="pref-item">
+                            <span class="pref-label">Salary Range:</span>
+                            <span class="pref-value">₹30L - ₹50L annually</span>
+                        </div>
+                        <div class="pref-item">
+                            <span class="pref-label">Job Type:</span>
+                            <span class="pref-value">Full-time, Remote</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary btn-block" style="margin-top: 1rem;">Edit Preferences</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Networking & Community -->
+    <section class="dashboard-section networking-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-handshake"></i> Professional Network & Mentorship
+                </h2>
+            </div>
+            <div class="network-grid">
+                <div class="mentor-card">
+                    <div class="mentor-avatar">
+                        <div
+                            style="width: 70px; height: 70px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem;">
+                            AK</div>
+                    </div>
+                    <div class="mentor-info">
+                        <h4>Arjun Kumar</h4>
+                        <p class="mentor-role">Senior Software Engineer @ Google</p>
+                        <p class="mentor-exp">10+ years in tech, mentoring 15+ professionals</p>
+                        <button class="btn btn-sm btn-secondary"
+                            style="width: 100%; margin-top: 0.5rem;">Connect</button>
+                    </div>
+                </div>
+
+                <div class="mentor-card">
+                    <div class="mentor-avatar">
+                        <div
+                            style="width: 70px; height: 70px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem;">
+                            SM</div>
+                    </div>
+                    <div class="mentor-info">
+                        <h4>Sweta Mehta</h4>
+                        <p class="mentor-role">Product Manager @ Amazon</p>
+                        <p class="mentor-exp">8+ years PM experience, career coach</p>
+                        <button class="btn btn-sm btn-secondary"
+                            style="width: 100%; margin-top: 0.5rem;">Connect</button>
+                    </div>
+                </div>
+
+                <div class="mentor-card">
+                    <div class="mentor-avatar">
+                        <div
+                            style="width: 70px; height: 70px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem;">
+                            RG</div>
+                    </div>
+                    <div class="mentor-info">
+                        <h4>Rajesh Gupta</h4>
+                        <p class="mentor-role">Data Scientist @ Microsoft</p>
+                        <p class="mentor-exp">6+ years ML/AI, 20+ mentees</p>
+                        <button class="btn btn-sm btn-secondary"
+                            style="width: 100%; margin-top: 0.5rem;">Connect</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="dashboard-section success-stories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i> Success Stories
+                </h2>
+            </div>
+            <div class="stories-grid">
+                <div class="story-card">
+                    <div class="story-author">
+                        <div class="author-avatar">RP</div>
+                        <div class="author-info">
+                            <h4>Rahul Patel</h4>
+                            <p>Now @ Google, Software Engineer</p>
+                        </div>
+                    </div>
+                    <p class="story-text">"JansAarthi helped me crack Google interview! The interview prep resources
+                        were perfect. I got placed with ₹80K salary."</p>
+                    <div class="story-meta">
+                        <span><i class="fas fa-star"></i> 5/5 Rating</span>
+                        <span>Jan 2026</span>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-author">
+                        <div class="author-avatar">NM</div>
+                        <div class="author-info">
+                            <h4>Neha Mishra</h4>
+                            <p>Now @ Amazon, Business Analyst</p>
+                        </div>
+                    </div>
+                    <p class="story-text">"From 0 to job offer in 3 months! The skill courses and resume builder made
+                        all the difference. Highly recommended!"</p>
+                    <div class="story-meta">
+                        <span><i class="fas fa-star"></i> 5/5 Rating</span>
+                        <span>Dec 2025</span>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-author">
+                        <div class="author-avatar">VJ</div>
+                        <div class="author-info">
+                            <h4>Vikram Joshi</h4>
+                            <p>Now @ Microsoft, Data Scientist</p>
+                        </div>
+                    </div>
+                    <p class="story-text">"The mentorship program connected me with industry experts. Got placed in my
+                        dream company with ₹100K salary!"</p>
+                    <div class="story-meta">
+                        <span><i class="fas fa-star"></i> 5/5 Rating</span>
+                        <span>Nov 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant CTA -->
+    <section class="ai-assistant-section">
+        <div class="container">
+            <div class="ai-assistant-card">
+                <div class="ai-assistant-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </div>
+                <div class="ai-assistant-content">
+                    <h3 class="ai-assistant-title">Confused about career path?</h3>
+                    <p class="ai-assistant-text">Our AI career counselor can help you identify the best job
+                        opportunities based on your skills, education, and interests. Get personalized job
+                        recommendations and application guidance.</p>
+                </div>
+                <button class="btn btn-primary btn-large">Get Career Guidance</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer dashboard-footer">
+        <div class="container">
+            <div class="footer-simple">
+                <p>&copy; 2026 JansAarthi. Helping job seekers find their dream careers.</p>
+                <div class="footer-links-simple">
+                    <a href="index.html">Home</a>
+                    <a href="#">Help</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="translations.js"></script>
+</body>
+
+</html>
